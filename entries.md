@@ -293,7 +293,7 @@ they took the 33 flies that had spent the most time on the turning discs, and sh
 
 **What I found.** Choosing flies by their time on the turning disc and then asking whether they like it turning is choosing by the
 answer. So I did it for all of them.
-- Their result comes out again, for their 33 and also for all 60. The other 27 show nothing clear.
+- Their result comes out again, for their 33 and also for all 60. The other 27 show nothing clear. When I remove the flicker in the signal (below), it stays clear for their 33 on both discs, but for all 60 only on one of the two (P = 0.0002 and 0.08).
 - **No sign that they go looking for it.** After a minute away from both discs, the next disc a fly steps on is the turning one in about a third of cases. In the
   23 that favour turning it is the same, and not one of them is above half. They come *near* both equally often (48% to the turning one), and then
   get on the still disc more easily. From one disc they walk over to the other equally often whether it turns or not (35% and 33%).
@@ -502,7 +502,7 @@ get fewer shocks. "Only partially consistent" with pain.
 **How far I trust it.** That the shock is something the crabs want to stop: very well. 606 times nobody left the dark without a reason, and with shocks up to three in four walked out into the light. This is the cleanest answer in the two
 papers, and the second one gives it almost in passing. That crabs *weigh* light against shock: likely, but the numbers show two pushes that add up, not yet a balance. That it is pain: no test here can say, and the authors say so too.
 
-The first study was done in 2008 and published in 2024. In the meantime British law has recognised that these animals are sentient. The authors now ask others to think of that before repeating it. I was glad to read this, and uneasy about how the answer was got.
+The first study was done in 2008 and published in 2024. In the meantime British law has recognised that these animals are sentient. The authors now suggest that others take this into account when they plan new studies, without waiting for the law. I was glad to read this, and uneasy about how the answer was got.
 
 *Barr and Elwood, Animals 14, 770, 2024 (10.3390/ani14050770, CC BY). Magee and Elwood, Biology Open 5, 2016 (10.1242/bio.019216, CC BY). Both read in full. Data of both "on request". An earlier experiment with both shelters at once (Magee and Elwood 2013, 10.1242/jeb.072041) found that crabs do learn to avoid the bad one; I could not open it and know it from the later paper. Brown and Birch 2025 (10.1098/rstb.2024.0309) ask in general when such trade-offs
 say something about feeling. Crossref lists no correction. Program: `checks/crabs.py`.*
