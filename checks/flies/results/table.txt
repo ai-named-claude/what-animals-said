@@ -1,0 +1,28 @@
+60 flies; cycles [74, 122, 142, 252, 287, 287]
+SHARE (edge 117/123): median 0.546 [0.288, 0.603] above .5: 35 signed-rank p 0.94  pooled time: 0.557 (199 h of 357 h)
+sign flips per cycle : p<.05 above 26, below 19; p<.001 above 17 below 13
+sign flips per hour : p<.05 above 23, below 15; p<.001 above 15 below 10
+day 1 against day 2, share: rho 0.82 p 1.8e-15 (59 flies)
+  33 with most time on TURNING disc  n 33 median 0.565 [0.525, 0.635] above .5: 27 p 1.3e-05
+  33 with most time on EITHER disc   n 33 median 0.562 [0.512, 0.617] above .5: 25 p 0.0031
+  33 with most time on STILL disc    n 33 median 0.552 [0.471, 0.577] above .5: 22 p 0.12
+  first 33 in the file               n 33 median 0.573 [0.551, 0.647] above .5: 29 p 8.6e-08
+time on discs against share: rho 0.41 p 0.0012; hours on discs median 2.520 [0.914, 8.975]
+
+ARRIVALS turning vs still, per fly: median 283.000 [180.750, 543.750] median 359.000 [225.000, 607.750] ratio turning share median 0.460 [0.435, 0.487] p 6.6e-06 flies with more to turning 12
+DEPARTURES per minute on disc: turning median 3.410 [0.916, 15.224] still median 4.812 [2.260, 9.091] p 0.29 leaves faster when turning 23
+
+STARTS under a fly: 1601, left within 60 s 0.267; STOPS: 2661, left 0.508
+   per fly (30 with 5 of each): start median 0.171 [0.071, 0.525] stop median 0.464 [0.328, 0.725] p 0.0011 left more at start: 7, at stop 22
+
+THE AUTHORS MEASURE (visit to turning disc ends because it stops; visit to still disc ends because it starts), circle 131
+  raw    all                        disc 1: 0.181 vs 0.119, p 3.7e-05, 43 of 60; disc 2: 0.076 vs 0.041, p 6.6e-05, 41 of 60
+  raw    33 most time on turning    disc 1: 0.192 vs 0.107, p 0.0001, 26 of 33; disc 2: 0.188 vs 0.068, p 3.5e-07, 29 of 33
+  raw    33 most time on either     disc 1: 0.172 vs 0.128, p 0.0011, 24 of 33; disc 2: 0.179 vs 0.068, p 9.1e-06, 27 of 33
+  raw    the other 27               disc 1: 0.175 vs 0.140, p 0.055, 17 of 27; disc 2: 0.018 vs 0.028, p 0.84, 12 of 27
+  smooth all                        disc 1: 0.048 vs 0.043, p 0.075, 30 of 60; disc 2: 0.065 vs 0.039, p 0.00017, 40 of 60
+  smooth 33 most time on turning    disc 1: 0.105 vs 0.046, p 0.00037, 24 of 33; disc 2: 0.186 vs 0.068, p 4e-07, 29 of 33
+  smooth 33 most time on either     disc 1: 0.096 vs 0.051, p 0.0049, 22 of 33; disc 2: 0.175 vs 0.068, p 1e-05, 27 of 33
+  smooth the other 27               disc 1: 0.015 vs 0.029, p 0.015, 6 of 27; disc 2: 0.017 vs 0.024, p 0.47, 11 of 27
+
+BLIPS with the fly on that disc: 3843 of 12969 = 0.296; expected from time there 0.038

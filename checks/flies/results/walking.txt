@@ -1,0 +1,4 @@
+all      whole minutes on a disc in which the fly moved more than 1 mm INWARD: turning 0.24, still 0.11 (medians, 31 flies), more when turning 27, p 1.4e-06
+favour   whole minutes on a disc in which the fly moved more than 1 mm INWARD: turning 0.24, still 0.08 (medians, 19 flies), more when turning 19, p 3.8e-06
+neither  whole minutes on a disc in which the fly moved more than 1 mm INWARD: turning 0.35, still 0.12 (medians, 10 flies), more when turning 8, p 0.014
+avoid too few whole minutes: 2

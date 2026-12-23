@@ -1,0 +1,33 @@
+== all 60 60
+   arrive             share to turning: median 0.343 pooled 0.346 n 5694, flies above .5 2 of 60, p 4.5e-11
+   approach           share to turning: median 0.449 pooled 0.446 n 5337, flies above .5 15 of 60, p 3.2e-05
+   ctl quarter        share to turning: median 0.519 pooled 0.531 n 5694, flies above .5 39 of 60, p 0.0035
+   ctl half           share to turning: median 0.657 pooled 0.656 n 5695, flies above .5 55 of 60, p 6e-11
+   ctl 3 periods      share to turning: median 0.333 pooled 0.330 n 5692, flies above .5 0 of 60, p 3.5e-11
+   ctl 10.25 periods  share to turning: median 0.523 pooled 0.533 n 5697, flies above .5 41 of 60, p 0.00099
+   switch             share to turning: median 0.486 pooled 0.502 n 17156, flies above .5 25 of 60, p 0.52
+   back               share to turning: median 0.475 pooled 0.487 n 25692, flies above .5 23 of 60, p 0.05
+   of approaches, on the disc within 30 s: turning 847 of 2150 (0.39), still 1696 of 2699 (0.63)
+   disc stopped, fly left within 60 s, next within 60 s: same disc (now still) 656, other disc (now turning) 391, neither 301
+== favour 23
+   arrive             share to turning: median 0.346 pooled 0.356 n 2250, flies above .5 0 of 23, p 4e-05
+   approach           share to turning: median 0.478 pooled 0.479 n 1986, flies above .5 8 of 23, p 0.13
+   ctl quarter        share to turning: median 0.524 pooled 0.523 n 2250, flies above .5 16 of 23, p 0.039
+   ctl half           share to turning: median 0.654 pooled 0.646 n 2251, flies above .5 21 of 23, p 4.6e-05
+   ctl 3 periods      share to turning: median 0.325 pooled 0.334 n 2252, flies above .5 0 of 23, p 2.4e-07
+   ctl 10.25 periods  share to turning: median 0.522 pooled 0.522 n 2248, flies above .5 15 of 23, p 0.072
+   switch             share to turning: median 0.573 pooled 0.569 n 5034, flies above .5 21 of 23, p 4e-05
+   back               share to turning: median 0.411 pooled 0.485 n 9784, flies above .5 6 of 23, p 0.038
+   of approaches, on the disc within 30 s: turning 331 of 861 (0.38), still 646 of 953 (0.68)
+   disc stopped, fly left within 60 s, next within 60 s: same disc (now still) 533, other disc (now turning) 322, neither 236
+== avoid 15
+   arrive             share to turning: median 0.339 pooled 0.349 n 1533, flies above .5 2 of 15, p 0.00031
+   approach           share to turning: median 0.457 pooled 0.448 n 1405, flies above .5 3 of 15, p 0.0083
+   ctl quarter        share to turning: median 0.537 pooled 0.554 n 1533, flies above .5 11 of 15, p 0.016
+   ctl half           share to turning: median 0.665 pooled 0.655 n 1533, flies above .5 13 of 15, p 0.0012
+   ctl 3 periods      share to turning: median 0.333 pooled 0.334 n 1532, flies above .5 0 of 15, p 6.1e-05
+   ctl 10.25 periods  share to turning: median 0.543 pooled 0.555 n 1533, flies above .5 12 of 15, p 0.0076
+   switch             share to turning: median 0.458 pooled 0.462 n 4977, flies above .5 1 of 15, p 0.00018
+   back               share to turning: median 0.488 pooled 0.485 n 6371, flies above .5 6 of 15, p 0.64
+   of approaches, on the disc within 30 s: turning 246 of 563 (0.44), still 424 of 697 (0.61)
+   disc stopped, fly left within 60 s, next within 60 s: same disc (now still) 13, other disc (now turning) 7, neither 9

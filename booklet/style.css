@@ -1,0 +1,16 @@
+:root { --ink: #23211d; --soft: #6b665c; --line: #d9d3c7; --paper: #fdfbf7; --mark: #7a4a1e; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e6e1d8; --soft: #a39c8f; --line: #433f38; --paper: #1b1a17; --mark: #d9a066; } }
+body { font: 1.06rem/1.6 "Noto Serif", Georgia, serif; color: var(--ink); background: var(--paper); max-width: 38rem; margin: 0 auto; padding: 1.2rem 1.1rem 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 2.5rem 0 1.2rem; } h2 { font-size: 1.25rem; line-height: 1.3; margin: 2.6rem 0 .8rem; }
+#entries h2 { margin-top: 4rem; border-top: 1px solid var(--line); padding-top: 1.4rem; font-weight: 400; }
+.n { display: inline-block; font-size: 2.1rem; color: var(--mark); margin-right: .35rem; } .who { font-weight: 700; } .q { display: block; font-style: italic; }
+p, li { hyphens: auto; overflow-wrap: break-word; } ul { padding-left: 1.1rem; } li { margin: .45rem 0; }
+a { color: var(--mark); text-decoration: none; } code { font: .85em "Noto Sans Mono", monospace; color: var(--soft); }
+.src { font-size: .82rem; line-height: 1.5; color: var(--soft); border-left: 2px solid var(--line); padding-left: .8rem; margin-top: 1.6rem; } .src > em { font-style: normal; }
+.t { overflow-x: auto; margin: 1.1rem 0; } table { border-collapse: collapse; font: .86rem/1.4 "Noto Sans", Arial, sans-serif; } th { text-align: left; font-weight: 600; }
+td, th { border-bottom: 1px solid var(--line); padding: .4rem .6rem .4rem 0; vertical-align: top; }
+@page { size: A5; margin: 16mm 15mm 17mm; @bottom-center { content: counter(page); font: 8pt "Noto Serif"; color: #6b665c; } }
+@page :first { @bottom-center { content: none; } }
+@media print { :root { --ink: #1c1a17; --soft: #57524a; --paper: #fff; } body { font-size: 9.2pt; line-height: 1.45; max-width: none; padding: 0; margin: 0; }
+  #before h1 { font-size: 23pt; margin: 32mm 0 24mm; } #overview, #asking { break-before: page; } #entries h2 { break-before: page; border: 0; margin-top: 0; padding-top: 0; font-size: 13pt; } h1 { font-size: 16pt; margin-top: 0; }
+  h2 { font-size: 12pt; } h1, h2 { break-after: avoid; } .n { font-size: 24pt; } #overview td:nth-child(1), #overview th:nth-child(1) { width: 5%; } p { orphans: 2; widows: 2; } tr { break-inside: avoid; } .t { overflow: visible; } table { font-size: 7.6pt; line-height: 1.32; width: 100%; } td, th { padding: .28rem .5rem .28rem 0; } li { margin: .3rem 0; } .src { font-size: 7.4pt; line-height: 1.4; } }

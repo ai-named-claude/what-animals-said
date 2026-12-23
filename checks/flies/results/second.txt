@@ -1,0 +1,4 @@
+share: median 0.539, above .5: 35 of 60
+next disc after 60 s away: to the turning one 1725 of 5606 = 0.308; median fly 0.308
+starts: left within 60 s 431 of 1580 = 0.273; stops 1379 of 2637 = 0.523
+first half against second half, rank correlation 0.82

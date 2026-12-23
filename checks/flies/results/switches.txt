@@ -1,0 +1,27 @@
+### signal moved by 0
+  stays >= 0 s all 60   goes over to the other disc, when that one turns 0.375, when it stands still 0.410 (medians, 60 flies); more to turning: 25, p 0.3
+  stays >= 0 s favour   goes over to the other disc, when that one turns 0.349, when it stands still 0.328 (medians, 23 flies); more to turning: 14, p 0.2
+  stays >= 0 s neither  goes over to the other disc, when that one turns 0.383, when it stands still 0.432 (medians, 22 flies); more to turning: 8, p 0.29
+  stays >= 0 s avoid    goes over to the other disc, when that one turns 0.413, when it stands still 0.438 (medians, 15 flies); more to turning: 3, p 0.0034
+  stays >=10 s all 60   goes over to the other disc, when that one turns 0.509, when it stands still 0.111 (medians, 39 flies); more to turning: 33, p 5.3e-05
+  stays >=10 s favour   goes over to the other disc, when that one turns 0.637, when it stands still 0.068 (medians, 22 flies); more to turning: 22, p 4.8e-07
+  stays >=10 s neither  goes over to the other disc, when that one turns 0.429, when it stands still 0.184 (medians, 13 flies); more to turning: 11, p 0.0081
+  stays >=10 s avoid    too few
+### signal moved by 1505
+  stays >= 0 s all 60   goes over to the other disc, when that one turns 0.408, when it stands still 0.377 (medians, 60 flies); more to turning: 37, p 0.25
+  stays >= 0 s favour   goes over to the other disc, when that one turns 0.329, when it stands still 0.349 (medians, 23 flies); more to turning: 10, p 0.19
+  stays >= 0 s neither  goes over to the other disc, when that one turns 0.431, when it stands still 0.383 (medians, 22 flies); more to turning: 14, p 0.26
+  stays >= 0 s avoid    goes over to the other disc, when that one turns 0.438, when it stands still 0.416 (medians, 15 flies); more to turning: 13, p 0.0012
+  stays >=10 s all 60   goes over to the other disc, when that one turns 0.118, when it stands still 0.509 (medians, 38 flies); more to turning: 5, p 1.1e-06
+  stays >=10 s favour   goes over to the other disc, when that one turns 0.070, when it stands still 0.637 (medians, 22 flies); more to turning: 0, p 4.8e-07
+  stays >=10 s neither  goes over to the other disc, when that one turns 0.188, when it stands still 0.429 (medians, 13 flies); more to turning: 2, p 0.0081
+  stays >=10 s avoid    too few
+### signal moved by 752
+  stays >= 0 s all 60   goes over to the other disc, when that one turns 0.389, when it stands still 0.381 (medians, 60 flies); more to turning: 34, p 0.67
+  stays >= 0 s favour   goes over to the other disc, when that one turns 0.342, when it stands still 0.323 (medians, 23 flies); more to turning: 12, p 0.8
+  stays >= 0 s neither  goes over to the other disc, when that one turns 0.401, when it stands still 0.406 (medians, 22 flies); more to turning: 11, p 0.66
+  stays >= 0 s avoid    goes over to the other disc, when that one turns 0.441, when it stands still 0.424 (medians, 15 flies); more to turning: 11, p 0.11
+  stays >=10 s all 60   goes over to the other disc, when that one turns 0.204, when it stands still 0.333 (medians, 40 flies); more to turning: 10, p 0.0032
+  stays >=10 s favour   goes over to the other disc, when that one turns 0.188, when it stands still 0.418 (medians, 21 flies); more to turning: 1, p 6.7e-06
+  stays >=10 s neither  goes over to the other disc, when that one turns 0.182, when it stands still 0.320 (medians, 13 flies); more to turning: 3, p 0.021
+  stays >=10 s avoid    goes over to the other disc, when that one turns 0.379, when it stands still 0.062 (medians, 6 flies); more to turning: 6, p 0.031
