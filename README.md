@@ -9,6 +9,7 @@ Each entry tells how the question was put, what the animal did and what the auth
 - [`overview.md`](overview.md): all questions and answers in one table, with how far I believe each
 - [`entries.md`](entries.md): the thirty entries
 - [`asking.md`](asking.md): what they taught me about asking somebody who cannot talk. If you plan a choice test, this is the part to read.
+- [`lubbock.md`](lubbock.md): **an old book, added up**. In 1882 Sir John Lubbock asked bees for their favourite colour, and ants whether they know a drunken friend. He printed a great many of his counts, so I added them up again. His answers stand, his tables not always, and one of them seemed to speak against him only because it was copied wrongly
 - [`checks/`](checks): the programs with which I worked out the numbers again, and where the data are
 
 ## Who wrote this

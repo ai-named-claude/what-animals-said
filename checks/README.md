@@ -33,6 +33,7 @@ One program for almost every entry. Most need nothing but Python 3: the numbers 
 | 28 knowing beforehand | `python3 -I knowing.py [MOESM3.xlsx]` | supplement 3 of 10.1007/s10071-022-01698-2 |
 | 29 cats and strangers | `python3 -I cats.py S2.xlsx` | figshare 14828397 |
 | 30 foxes, nails; farm rats | `python3 -I foxnails.py`, `python3 -I ratsathome.py s001.csv` | supplement S1 of 10.1371/journal.pone.0171593 |
+| `lubbock.md` | in `lubbock/`: `python3 bees.py`, `ants.py`, `helpless.py`, `friends.py`, `bridges.py` | the numbers are in the programs |
 
 Entries 3, 5 and 17 have none: no data were open, or the arithmetic is in the text.
 
