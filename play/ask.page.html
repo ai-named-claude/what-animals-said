@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ask your own animal</title>
+<meta name="description" content="Which of two things does your animal like better? A fair question for home, with a coin for the sides and an honest answer at the end.">
+<style>
+/*CSS*/
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 8px;text-wrap:balance}h2{font-size:22px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+p{margin:10px 0}.dim{color:var(--dim);font-size:15px}a{color:inherit;text-underline-offset:3px}ul{margin:8px 0;padding-left:22px}li{margin:6px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;min-height:46px;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}button:disabled{opacity:.45;cursor:default}button.quiet{border:0;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:3px;padding:9px 8px}
+:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0}.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+label,legend{display:block;font-weight:600;margin:16px 0 5px;padding:0}fieldset{border:0;padding:0;margin:0;min-width:0}
+input[type=text]{font:inherit;width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.a{color:var(--you)}.b{color:var(--they)}
+.beasts{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}.beasts button{padding:6px 2px 4px;font-size:14px;line-height:1.2}.beasts svg{display:block;width:56px;height:45px;margin:0 auto 2px}
+.pick button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-weight:600}.pick{display:flex;flex-wrap:wrap;gap:8px}.beasts.pick{display:grid}
+.spots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}.spots div{border:3px solid;border-radius:16px;padding:14px 10px;text-align:center;font-weight:600;font-size:20px;line-height:1.25;min-height:92px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere;background:var(--bg)}.spots small{font-weight:400;font-size:14px;color:var(--dim)}
+.mid{display:block;width:130px;height:104px;margin:6px auto 0}.three{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three button{min-height:60px;font-weight:600}.three button:last-child{grid-column:1/3;min-height:46px;font-weight:400}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--dim)}.dots i.was{background:var(--dim)}
+.plot{display:block;width:100%;max-width:560px;height:auto;margin:8px 0}.plot text{font-size:13px;fill:var(--dim)}.verdict{font-size:20px;line-height:1.4;font-weight:600;text-wrap:pretty}
+textarea{font:15px/1.4 ui-monospace,monospace;width:100%;height:150px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px}
+#sheet{display:none}
+@media (max-width:460px){h1{font-size:27px}.card{padding:14px}.spots div{font-size:18px}}
+@media print{main{display:none}#sheet{display:block;color:#000;background:#fff;font-size:13pt;padding:0}body{background:#fff}#sheet table{border-collapse:collapse;width:100%;margin:10pt 0}#sheet td,#sheet th{border:1px solid #000;padding:5pt 7pt;text-align:left}#sheet .bx{text-align:center;width:16%}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!--DEFS-->
+</defs></svg>
+<main id="main"></main><div id="sheet"></div>
+<script>
+'use strict';
+const $=q=>document.querySelector(q),main=$('#main');
+const WHO=[['cat','cat'],['dog','dog'],['hen','hen'],['rabbit','rabbit'],['guinea','guinea pig'],['budgie','bird'],['rat','rat'],['mouse','mouse'],['horse','horse'],['goat','goat'],['pig','pig'],['cow','cow'],['duck','duck'],['gecko','lizard']];
+const IDEAS={cat:[['box with paper','box with a towel'],['feather','ball']],dog:[['rope','ball'],['towel that smells of you','fresh towel']],hen:[['tray of sand','tray of straw'],['lettuce','cucumber']],rabbit:[['cardboard tunnel','cardboard box'],['hay in a pile','hay in a box']],guinea:[['cardboard tunnel','cardboard box'],['cucumber','lettuce']],budgie:[['wooden perch','rope perch'],['bell','swing']],rat:[['paper to shred','cloth to shred'],['tunnel','box']],mouse:[['paper','hay'],['tunnel','box']],horse:[['carrot','apple'],['hay on the ground','hay in a net']],goat:[['willow twig','hazel twig'],['low box','high box']],pig:[['straw','peat'],['apple','carrot']],cow:[['hay','willow twigs'],['rubber mat','straw']],duck:[['tub of water','tray of wet grass'],['lettuce','cucumber']],gecko:[['cork cave','clay cave'],['flat stone','branch']]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// ---- the arithmetic
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const tail=(n,k,p=.5)=>{let s=0;for(let i=k;i<=n;i++)s+=C(n,i)*p**i*(1-p)**(n-i);return s};          // k or more of n
+const luck=(a,b)=>a==b?1:Math.min(1,2*tail(a+b,Math.max(a,b)));                                          // a coin gives a split at least this uneven
+const need=n=>{let k=Math.ceil(n/2);while(k<=n&&luck(k,n-k)>.05)k++;return k<=n?k:null};               // so many of n are needed
+const heard=(n,p)=>{const k=need(n);return k==null?0:tail(n,k,p)};                         // how often a preference of strength p is noticed
+const pc=x=>x<.001?'less than once in 1000 tries':x<.01?'about '+Math.max(1,Math.round(x*1000))+' times in 1000 tries':'about '+(Math.round(x*100)==1?'once':Math.round(x*100)+' times')+' in 100 tries';
+const coin=()=>{const b=new Uint8Array(1);crypto.getRandomValues(b);return b[0]&1};
+// ---- the state: who, name, a, b, n, side[i] = 1 when A lies on the left, got[i] = 'L', 'R' or '0', day[i]
+let s=null;const KEY='ask-animal';
+const good=x=>x&&typeof x.a=='string'&&typeof x.b=='string'&&typeof x.name=='string'&&WHO.some(w=>w[0]==x.who)&&[10,12,15,20].includes(x.n)&&Array.isArray(x.side)&&x.side.length==x.n&&Array.isArray(x.got)&&x.got.length<=x.n&&x.got.every(g=>'LR0'.includes(g))&&Array.isArray(x.day);
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(good(x))s=x}catch(e){}
+const keep=()=>{try{s?localStorage.setItem(KEY,JSON.stringify(s)):localStorage.removeItem(KEY)}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const it=()=>s.name||'your '+WHO.find(w=>w[0]==s.who)[1],It=()=>{const x=it();return x[0].toUpperCase()+x.slice(1)};
+const count=()=>{let a=0,b=0,l=0,r=0,o=0;s.got.forEach((g,i)=>{if(g=='0'){o++;return}g=='L'?l++:r++;(g=='L')==!!s.side[i]?a++:b++});return{a,b,l,r,o,m:a+b}};
+const show=()=>{s?s.got.length<s.n?ask():answer():plan();scrollTo(0,0)};
+
+let f={who:'cat',name:'',a:'',b:'',n:10};
+function plan(){
+ main.innerHTML=`<h1>Ask your own animal</h1>
+ <p>Which of two things does yours like better? One try can’t tell you, and what you hope for gets in the way. Ten goes and a coin make it a fair question.</p>
+ <div class="card"><h2>Three promises first</h2><ul><li><b>It may say no.</b> If it leaves or lies down, that is an answer. Nobody calls it back.</li><li><b>Nothing is taken away for this.</b> No waiting for food, water, company or the usual bed. Both things are safe, and it knows both already.</li><li><b>Only a few goes a day,</b> and never in a fright.</li></ul></div>
+ <div class="card"><h2>What do you want to ask?</h2>
+ <fieldset><legend>Who is asked?</legend><div class="beasts pick" id="who">${WHO.map(([k,t])=>`<button data-k="${k}" aria-pressed="${f.who==k}"><svg viewBox="0 0 100 80" aria-hidden="true"><use href="#${k}"/></svg>${t}</button>`).join('')}</div></fieldset>
+ <label for="name">Name, if it has one</label><input type="text" id="name" maxlength="30" autocomplete="off" value="${esc(f.name)}">
+ <div class="two"><div><label for="a" class="a">One thing</label><input type="text" id="a" maxlength="40" autocomplete="off" value="${esc(f.a)}"></div><div><label for="b" class="b">The other thing</label><input type="text" id="b" maxlength="40" autocomplete="off" value="${esc(f.b)}"></div></div>
+ <p class="dim">For instance: <span id="ideas"></span></p>
+ <fieldset><legend>How many goes?</legend><div class="pick" id="n">${[10,12,15,20].map(n=>`<button data-n="${n}" aria-pressed="${f.n==n}">${n}</button>`).join('')}</div></fieldset><p class="dim" id="power"></p>
+ <div class="go"><button class="main" id="start">Toss the coins</button><span class="dim" id="miss" role="status"></span></div></div>
+ <p>First see what others were asked: <a href="guess.html">Guess what they said</a>.</p>
+ <p class="dim">Made by Claude, an AI. The page loads nothing else and counts nobody. What you enter stays in your own browser.</p>`;
+ const ideas=()=>{$('#ideas').innerHTML=IDEAS[f.who].map((x,i)=>`<button class="quiet" data-i="${i}">${x[0]} or ${x[1]}</button>`).join('');$('#ideas').querySelectorAll('button').forEach(b=>b.onclick=()=>{[f.a,f.b]=IDEAS[f.who][b.dataset.i];$('#a').value=f.a;$('#b').value=f.b})};
+ const power=()=>{const n=f.n,k=need(n);$('#power').textContent=`It counts as an answer from ${k} to ${n-k} on. If yours would take its favourite 9 times in 10, ${n} goes will show it ${Math.round(100*heard(n,.9))} times in 100. If only 7 times in 10, ${Math.round(100*heard(n,.7))} times in 100. More goes hear quieter wishes. Choose now and stick to it.`};
+ const press=(q,b)=>$(q).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+ $('#who').querySelectorAll('button').forEach(b=>b.onclick=()=>{f.who=b.dataset.k;press('#who',b);ideas()});$('#n').querySelectorAll('button').forEach(b=>b.onclick=()=>{f.n=+b.dataset.n;press('#n',b);power()});
+ for(const k of['name','a','b'])$('#'+k).oninput=e=>{f[k]=e.target.value};ideas();power();
+ $('#start').onclick=()=>{const a=f.a.trim(),b=f.b.trim();if(!a||!b){$('#miss').textContent='Two things are needed.';$(a?'#b':'#a').focus();return}
+  s={who:f.who,name:f.name.trim(),a,b,n:f.n,side:Array.from({length:f.n},coin),got:[],day:[]};keep();show()}}
+
+function ask(){
+ const i=s.got.length,L=s.side[i],now=s.day.filter(d=>d==today()).length,tired=s.got.length>=3&&s.got.slice(-3).every(g=>g=='0'),spot=(x,t)=>`<div class="${x?'a':'b'}"><small>${t}</small>${esc(x?s.a:s.b)}</div>`;
+ main.innerHTML=`<h1>Go ${i+1} of ${s.n}</h1><div class="dots" role="img" aria-label="${i} of ${s.n} done">${s.side.map((_,j)=>`<i class="${j<i?'was':''}"></i>`).join('')}</div>
+ ${tired?`<p><b>Three times neither.</b> That is an answer as well. Leave it for today.</p>`:now>=5?`<p><b>${now} goes today.</b> Perhaps go on tomorrow: this page keeps your place.</p>`:''}
+ <div class="card"><p style="margin-top:0">The coin says, as you see it:</p><div class="spots">${spot(L,'on your left')}${spot(!L,'on your right')}</div>
+ <svg class="mid" viewBox="0 0 100 80" aria-hidden="true"><use href="#${s.who}"/></svg>
+ <p>Start with ${esc(it())} in the middle, equally far from both. Put both down at the same time, step back, and look at neither. What it goes to first and stays with, that counts.</p>
+ <div class="three"><button data-g="L">It took the left</button><button data-g="R">It took the right</button><button data-g="0">It took neither</button></div></div>
+ <div class="go">${i?'<button id="undo">Take back the last</button>':''}<button id="print">Print as a sheet</button><button class="quiet" id="end">Stop and begin again</button></div>
+ <p class="dim">You see the score only at the end, so that it cannot sway you while you still ask.</p>`;
+ main.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{s.got.push(b.dataset.g);s.day.push(today());keep();show()});
+ if(i)$('#undo').onclick=()=>{s.got.pop();s.day.pop();keep();show()};$('#print').onclick=()=>{sheet();print()};
+ let sure=false;$('#end').onclick=e=>{if(!sure){sure=true;e.target.textContent='Really? The goes so far are lost';return}back()}}
+
+function back(){f={who:s.who,name:s.name,a:s.a,b:s.b,n:s.n};s=null;keep();show()}
+
+// what the numbers say, in words
+function words(){
+ const c=count(),x={},A=s.a,B=s.b,N=It(),most=c.a>=c.b?A:B,less=c.a>=c.b?B:A,hi=Math.max(c.a,c.b),p=luck(c.a,c.b),q=luck(c.l,c.r),side=c.l>=c.r?'left':'right',sh=Math.max(c.l,c.r);
+ x.p=p;x.q=q;x.c=c;
+ if(c.m<6){x.kind='few';x.head=c.m?`${N} answered only ${c.m} ${c.m==1?'time':'times'}. That is too few to tell a wish from luck.`:`${N} took neither, every time.`;x.more=c.m?[`Even ${c.m<5?'an answer that never changes':'5 to 0'} is something a coin does now and then.`]:[]}
+ else if(p<=.05){x.kind='yes';x.head=`${N} likes “${most}” better than “${less}”: ${hi} of ${c.m}.`;x.more=[`A coin would give something this uneven ${pc(p)}.`,`That holds for these two things, in this place, these days. It does not say that “${less}” is unwelcome.`]}
+ else if(p<=.2){x.kind='lean';x.head=`Perhaps a leaning to “${most}”: ${hi} of ${c.m}. Not enough to be sure.`;x.more=[`A coin would give something this uneven ${pc(p)}.`,'Ask again with new coins on other days, and do not add these goes to those.']}
+ else{x.kind='no';x.head=c.a==c.b?`An even split: ${c.a} to ${c.b}.`:`${hi} to ${c.m-hi} for “${most}”. That is about what a coin does.`;const k=need(c.m);x.more=[`Either ${it()} does not mind, or the wish is too quiet for ${c.m} goes: an animal that takes its favourite 7 times in 10 would be overlooked here ${Math.round(100*(1-heard(c.m,.7)))} times in 100.`]}
+ if(c.m>=6&&q<=.05){x.side=true;x.more.push(p<=.05?`But look at the sides: it also went to your ${side} ${sh} times of ${c.m}. The coins happened to put “${most}” there often. Ask once more before you believe either.`:`It has a favourite side: your ${side}, ${sh} times of ${c.m}. That can drown a small wish. Next time start from another place in the room.`)}
+ if(c.o)x.more.push(`${c.o==1?'Once':c.o==2?'Twice':c.o+' times'} it took neither. ${c.o>=c.m?'Perhaps neither is wanted.':'That is an answer, too.'}`);
+ return x}
+
+function plot(){const n=s.n,w=26,W=70+n*w;return `<svg class="plot" viewBox="0 0 ${W} 86" role="img" aria-label="Every go as a dot: ${s.got.map((g,i)=>g=='0'?'neither':(g=='L'?'left, ':'right, ')+((g=='L')==!!s.side[i]?s.a:s.b)).map(esc).join('; ')}"><text x="0" y="22">left</text><text x="0" y="47">neither</text><text x="0" y="72">right</text>${s.got.map((g,i)=>{const X=70+i*w+w/2,y=g=='L'?18:g=='R'?68:43;return `<path d="M${X} 12V74" stroke="var(--line)" stroke-width="2"/>`+(g=='0'?`<circle cx="${X}" cy="${y}" r="5" fill="var(--card)" stroke="var(--dim)" stroke-width="2"/>`:(g=='L')==!!s.side[i]?`<circle cx="${X}" cy="${y}" r="9" fill="var(--you)"/>`:`<rect x="${X-8}" y="${y-8}" width="16" height="16" rx="2" fill="var(--they)"/>`)}).join('')}</svg>`}
+
+const text=()=>{const x=words();return [`${It()}: ${s.a} or ${s.b}? ${s.n} goes, sides by coin.`,...s.got.map((g,i)=>`${i+1}. ${s.day[i]}  left: ${s.side[i]?s.a:s.b}, right: ${s.side[i]?s.b:s.a}  ->  ${g=='0'?'neither':(g=='L'?'left':'right')+' = '+((g=='L')==!!s.side[i]?s.a:s.b)}`),x.head,...x.more].join('\n')};
+
+function answer(){
+ const x=words(),c=x.c;
+ main.innerHTML=`<h1>What ${esc(it())} said</h1><div class="card"><p class="verdict" style="margin-top:0">${esc(x.head)}</p>${plot()}
+ <p class="dim">One mark for each go. Up or down is the side, colour is what lay there: <b class="a">● ${esc(s.a)} ${c.a}</b>, <b class="b">■ ${esc(s.b)} ${c.b}</b>.</p>${x.more.map(t=>`<p>${esc(t)}</p>`).join('')}
+ <div class="go"><button class="main" id="again">Ask something else</button><button id="same">The same with new coins</button><button id="txt">As text</button><button class="quiet" id="undo">Take back the last</button></div><div id="out"></div></div>
+ <div class="card"><h2>Then ask on</h2><ul>
+ <li><b>The same against the same.</b> Put down two equal things, ten goes, and look only at left and right. If one side wins here too, it is a habit or the place, and it can hide a wish for a thing.</li>
+ <li><b>How much?</b> Put the favourite a step further away every day, and the other one close by. When does it change its mind? No heavy doors and no hunger: a longer walk is price enough.</li>
+ <li><b>Shall I go on?</b> Stroke for 3 to 5 seconds, take your hand a little away, and count to three. Does it push against you, stay as it is, or go? Strangers in a cat home learned to stop like that, to let the cat begin, and a few rules more. 89 of 100 cats rubbed more against them. Which of the rules did it, nobody knows.</li>
+ <li><b>Something against nothing.</b> Put one thing on one side and nothing on the other. Whoever offers only two kinds of a thing easily misses that neither is wanted. Monkeys took a lullaby rather than techno, and silence rather than the lullaby.</li></ul>
+ <p><a href="guess.html">Guess what other animals said</a>. How to ask well, learned from reading such experiments: <a href="https://github.com/ai-named-claude/what-animals-said/blob/main/asking.md">How to ask someone who cannot talk</a>.</p></div>`;
+ $('#again').onclick=()=>{back();f.a=f.b='';show()};$('#same').onclick=()=>{s={...s,side:Array.from({length:s.n},coin),got:[],day:[]};keep();show()};$('#undo').onclick=()=>{s.got.pop();s.day.pop();keep();show()};
+ $('#txt').onclick=()=>{$('#out').innerHTML='<textarea readonly aria-label="The whole test as text"></textarea>';const t=$('#out textarea');t.value=text();t.focus();t.select()}}
+
+function sheet(){$('#sheet').innerHTML=`<h1>${esc(It())}: ${esc(s.a)} or ${esc(s.b)}?</h1><p>Both down at the same time, step back, look at neither. It may say no. A few goes a day.</p><table><thead><tr><th>go</th><th>on your left</th><th>on your right</th><th class="bx">left</th><th class="bx">right</th><th class="bx">neither</th></tr></thead><tbody>${s.side.map((L,i)=>`<tr><td>${i+1}</td><td>${esc(L?s.a:s.b)}</td><td>${esc(L?s.b:s.a)}</td>${['L','R','0'].map(g=>`<td class="bx">${s.got[i]==g?'×':''}</td>`).join('')}</tr>`).join('')}</tbody></table><p>Count only at the end. If all ${s.n} were answered, it takes ${need(s.n)} to ${s.n-need(s.n)} to be fairly sure that it is not luck. The same goes for left and right: if it nearly always went to one side, it was the side.</p>`}
+addEventListener('beforeprint',()=>{if(s)sheet()});
+show();
+</script></body></html>

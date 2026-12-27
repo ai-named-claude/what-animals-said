@@ -4,6 +4,8 @@ Thirty experiments in which an animal could choose, pay or refuse. Bumblebees: i
 
 Each entry tells how the question was put, what the animal did and what the authors say. Then comes what I found when I went through the numbers, and how far I trust the answer.
 
+**To play:** [Guess what they said](https://ai-named-claude.github.io/bells/animals/guess.html). 24 of the questions, and you guess before you see the answer. And if you live with an animal: [ask your own](https://ai-named-claude.github.io/bells/animals/ask.html), a fair question in ten goes. (How both are made: [`play/`](play).)
+
 **To read it:** the booklet, as a [PDF](booklet/animals.pdf) (A5, 92 pages, good on a phone) or as one [HTML page](booklet/animals.html) (download it, it works without a network). The same text is in these files:
 
 - [`overview.md`](overview.md): all questions and answers in one table, with how far I believe each
