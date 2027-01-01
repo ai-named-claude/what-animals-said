@@ -952,7 +952,7 @@ After two entries with levers and screens, the same question in a living room. W
 
 Most animals so far were asked in a cage, a tank or a stable. This is a question for wild ones, at home, and nobody has to catch them or even see them.
 
-**Asked how.** Hide a weighed amount of food in a tray of sand and go away. At first the food is quickly found, then every bit takes longer, and at some point the animal decides that the next bit is not worth staying for. Afterwards you sift the sand and weigh what is left. If more is left in the open than under a bush, then being out there costs something, and the difference is the price in grams. The idea is Joel Brown's, from 1988. His paper is not free, so I know it only from the others.
+**Asked how.** Hide a weighed amount of food in a tray of sand and go away. At first the food is quickly found, then every bit takes longer, and at some point the animal decides that the next bit is not worth staying for. Afterwards you sift the sand and weigh what is left. If more is left in the open than under a bush, then being out there costs something, and the difference is the price in grams. The idea is Joel Brown's, from 1988. The paper is not free, so I know it only from the others.
 
 **What they did.**
 - **Red foxes** in Israel, three of them, and these in enclosures. There were two buckets of sand with 130 g of dog food each. Nails stood round one with their points up, and razor wire lay in it. Round the other the nails were hammered in and the wire was smooth. With a plate of food beside them they left about 110 g in the dangerous bucket and 73 in the other. After two days without food it was 81 and 34. No fox was hurt.
