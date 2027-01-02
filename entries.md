@@ -74,9 +74,8 @@ for 20 minutes. Later it was free to choose again. A question without a word or 
 answers with where it spends its time.
 
 **What the octopuses did.** After dilute acid, eight animals avoided the chamber they had liked (P = 0.003).
-After salt water, seven did not change (P = 0.19). Animals with acid in the arm that then got a local
-anaesthetic came to prefer the chamber they were shut in while it worked, the one they had liked less before (P = 0.005). The anaesthetic without
-the acid did nothing (P = 0.51). All animals with acid alone worked at the spot with the beak for the full 20 minutes. With the anaesthetic they stopped that, or hardly began.
+After salt water, seven showed no clear change (P = 0.19). Animals with acid in the arm that then got a local
+anaesthetic came to prefer the chamber they were shut in while it worked, the one they had liked less before (P = 0.005). The anaesthetic without the acid made no difference that could be measured (P = 0.51). All animals with acid alone worked at the spot with the beak for the full 20 minutes. With the anaesthetic they stopped that, or hardly began.
 
 **What the author says.** The octopus most likely does not just react to the injury. It feels bad for a while and remembers where.
 
