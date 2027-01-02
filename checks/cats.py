@@ -73,6 +73,8 @@ print("\n2. rubs in five visible minutes: before %.1f, after %.1f (means), media
 less = [c for c in cats if diff('phys_cont_dur', c) < 0]; more = [c for c in cats if diff('phys_cont_dur', c) > 0]
 for n, g in (("touched less after the film", less), ("touched more", more)):
     print(f"  {n}: {len(g)} cats; of these {sum(diff('rub', c) > 0 for c in g)} rubbed more, {sum(diff('approach', c) > 0 for c in g)} approached more often, mean contact {100*sum(avg['phys_cont_dur'][c][0] for c in g)/len(g):.0f} -> {100*sum(avg['phys_cont_dur'][c][1] for c in g)/len(g):.0f}%")
+for n, g in (("touched less", less), ("not touched less", [c for c in cats if c not in less])): d = [300*diff('rub', c) for c in g]; print(f"  {n}: {len(g)} cats, {sum(d)/len(d):.1f} rubs more in five minutes (mean), {sorted(d)[len(d)//2]:.1f} (median)")
+print(f"  rank correlation of the change in contact with the change in rubs: {rho([diff('phys_cont_dur', c) for c in cats], [diff('rub', c) for c in cats]):+.2f}")
 a = [c for c in cats if avg['agonistic'][c][0] > 0]; b = [c for c in cats if avg['agonistic'][c][1] > 0]
 print(f"  hissed, struck or bit at least once: before {len(a)}, after {len(b)}, both {len(set(a) & set(b))}; only before {len(set(a)-set(b))}, only after {len(set(b)-set(a))}, exact P = {sign(len(set(a)-set(b)), len(set(b)-set(a))):.3f}")
 vis = lambda m, i: [v[i][k] for v in T[m].values() for k in range(3) if v[i][k] is not None]
@@ -94,3 +96,4 @@ print("\nwhat the people noticed (1 to 5)")
 for q, d in table('cat  ratings').items():
     a, b = [mean(v[0]) for v in d.values()], [mean(v[1]) for v in d.values()]; ok = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]; V, p, n = wil([x-y for x, y in ok])
     print(f"  {q:12s} {mean(a):.2f} -> {mean(b):.2f}  P={p:.2g}  n={len(ok)}")
+    a, b = [[x for v in d.values() for x in v[i] if x is not None] for i in (0, 1)]; print(f"    single marks: {len(a)} and {len(b)}, the highest (5) in {100*sum(x == 5 for x in a)/len(a):.0f}% and {100*sum(x == 5 for x in b)/len(b):.0f}%")

@@ -150,6 +150,25 @@ for what, t, df, lo, hi in (
     flag += "" if te * t > 0 else "   <-- sign"
     print(f"  {what:26} mean {mean:7.1f}  t from interval {te:6.2f}  printed {t:6.2f}  p {p_t(t, df):.3f}{flag}")
 
+# ---------- 3b. which bars of figure 3 does each printed result of experiment 2 belong to? ----------
+# The bars and their error bars, measured by pixel (the axis: 0 at 947, 250 s at 227.5). Silence and music of the same test add up to less than 300 s, so they are two measurements.
+print("\n3b. DEGUS, experiment 2: the bars of figure 3, and which of them fits each printed line")
+zero, scale = 947, (947 - 227.5) / 250
+PIX = {"Bach": (517, 478, 692, 658), "Stravinsky": (479, 383, 652, 561), "Chilean": (751, 730, 590, 549), "Peruvian": (718, 695, 561, 505)}
+BAR = {k: ((zero - a) / scale, (a - b) / scale, (zero - c) / scale, (c - d) / scale) for k, (a, b, c, d) in PIX.items()}
+for k, (s, es, m, em) in BAR.items():
+    print(f"  {k:11} silence {s:5.1f} +- {es:4.1f}   music {m:5.1f} +- {em:4.1f}   silence - music {s - m:6.1f}, its error between {abs(es - em):4.1f} and {es + em:4.1f}"
+          f"   t against 100 s: silence {(s - 100) / es:5.2f}, music {(m - 100) / em:5.2f}")
+print("  against silence (middle and error from the printed interval):")
+for what, t, lo, hi in (("Bach", 2.80, 11.60, 110.06), ("Stravinsky", 2.84, -98.94, -11.28), ("Peruvian", 1.25, -48.60, 168.95)):
+    mean, err = (lo + hi) / 2, (hi - lo) / 2 / t_crit(9)
+    fits = [k for k, (s, es, m, em) in BAR.items() if abs((s - m) - mean) < 2 and abs(es - em) - .5 <= err <= es + em + .5]
+    print(f"    printed for {what:11} middle {mean:6.1f} error {err:4.1f}: fits silence - music of {' or '.join(fits) or 'nothing'}")
+print("  against 100 s (t only, because two of the four intervals don't belong to their t):")
+for what, t in (("Chilean", 3.49), ("Bach", 4.47), ("Peruvian", 2.481), ("Stravinsky", 1.87)):
+    fits = [f"{side} at {k}" for k, (s, es, m, em) in BAR.items() for side, v, e in (("silence", s, es), ("music", m, em)) if abs(abs(v - 100) / e - t) < .2]
+    print(f"    printed for {what:11} t {t:5.2f}: fits {' or '.join(fits) or 'nothing'}")
+
 # ---------- 4. chimpanzees ----------
 print("\n4. CHIMPANZEES: silence presses, chance 1 in 3")
 for name, sil, n in (("Edith", 6, 40), ("Eva", 19, 52), ("Pearl", 9, 40), ("Kilimi", 18, 39),
